@@ -8,7 +8,7 @@ These repository docs follow current `main`. The recommended installer uses the 
 
 ## What You Need
 
-- Python 3.11 or newer.
+- Python 3.11.5 or newer.
 - Access to one supported AI provider, company endpoint, or local model server.
 - The credential, endpoint URL, and model ID required by that service. Local providers such as Ollama may not require a key.
 

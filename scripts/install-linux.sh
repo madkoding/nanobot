@@ -92,18 +92,14 @@ check_python() {
     elif command -v python &>/dev/null; then
         python_cmd="python"
     else
-        error "Python not found. Please install Python 3.11 or newer."
+        error "Python not found. Please install Python 3.11.5 or newer."
     fi
     
     local version
-    version=$("$python_cmd" -c 'import sys; print(f"{sys.version_info.major}.{sys.version_info.minor}")')
+    version=$("$python_cmd" -c 'import sys; print(".".join(map(str, sys.version_info[:3])))')
     
-    local major minor
-    major=$(echo "$version" | cut -d. -f1)
-    minor=$(echo "$version" | cut -d. -f2)
-    
-    if [[ "$major" -lt 3 ]] || [[ "$major" -eq 3 && "$minor" -lt 11 ]]; then
-        error "Python 3.11 or newer required. Found: $version"
+    if ! "$python_cmd" -c 'import sys; raise SystemExit(0 if sys.version_info >= (3, 11, 5) else 1)'; then
+        error "Python 3.11.5 or newer required. Found: $version"
     fi
     
     PYTHON_BIN="$python_cmd"

@@ -3,7 +3,7 @@
   <h1>nanobot</h1>
   <p><strong>Ultra-lightweight, self-hosted personal AI agent runtime</strong></p>
   <p>
-    <img src="https://img.shields.io/badge/python-≥3.11-blue" alt="Python">
+    <img src="https://img.shields.io/badge/python-≥3.11.5-blue" alt="Python">
     <img src="https://img.shields.io/badge/license-MIT-green" alt="License">
     <img src="https://img.shields.io/badge/version-0.3.12-blueviolet" alt="Version">
     <a href="https://github.com/madkoding/nanobot/graphs/commit-activity"><img src="https://img.shields.io/github/commit-activity/m/madkoding/nanobot" alt="Commits last month"></a>
@@ -59,7 +59,7 @@ nanobot is a self-hosted personal AI agent runtime. It can:
 > [!IMPORTANT]
 > This fork is installed directly from the `madkoding/nanobot` repository.
 
-**Prerequisites:** Python 3.11 or newer.
+**Prerequisites:** Python 3.11.5 or newer.
 
 ### One-command setup
 

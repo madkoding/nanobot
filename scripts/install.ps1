@@ -48,7 +48,7 @@ function Show-Usage {
 function Test-Python {
     param([string]$Command)
     try {
-        & $Command -c "import sys; raise SystemExit(0 if sys.version_info >= (3, 11) else 1)" *> $null
+        & $Command -c "import sys; raise SystemExit(0 if sys.version_info >= (3, 11, 5) else 1)" *> $null
         return $LASTEXITCODE -eq 0
     } catch {
         return $false
@@ -61,7 +61,7 @@ function Find-Python {
             if (Test-Python $env:PYTHON) {
                 return $env:PYTHON
             }
-            Fail "PYTHON=$env:PYTHON is not Python 3.11 or newer."
+            Fail "PYTHON=$env:PYTHON is not Python 3.11.5 or newer."
         }
         Fail "PYTHON=$env:PYTHON was not found."
     }
@@ -74,7 +74,7 @@ function Find-Python {
         }
     }
 
-    Fail "Python 3.11 or newer was not found. Install Python first, then rerun this command."
+    Fail "Python 3.11.5 or newer was not found. Install Python first, then rerun this command."
 }
 
 function Test-VirtualEnv {
@@ -208,7 +208,7 @@ function Install-WithManagedVenv {
     }
 
     if (-not (Test-Python $VenvPython)) {
-        Fail "The managed venv uses Python older than 3.11. Remove it or set NANOBOT_VENV to a new path."
+        Fail "The managed venv uses Python older than 3.11.5. Remove it or set NANOBOT_VENV to a new path."
     }
 
     Write-Info "Installing or upgrading nanobot from $InstallSource in $VenvDir..."
