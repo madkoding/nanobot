@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 from typing import Any
 
 from nanobot.providers.base import ToolCallRequest
@@ -18,15 +19,16 @@ _RETRYABLE_TOOL_ERROR_MARKERS = (
     "connection reset",
     "temporarily unavailable",
     "rate limit",
-    "429",
-    "503",
-    "502",
     "deadline exceeded",
     "exit code 124",
     "exit code 137",
     "killed",
     "no available slot",
 )
+# HTTP status codes only count as whole numbers: a bare substring check also
+# matched ids, hashes and timestamps inside successful results (for example
+# "img_7a4291c0" or "12:01:05.503118") and injected a bogus retry nudge.
+_RETRYABLE_HTTP_STATUS_RE = re.compile(r"(?<![0-9A-Za-z_])(?:429|502|503)(?![0-9A-Za-z_])")
 
 
 def _looks_like_retryable_tool_error(content: Any) -> bool:
@@ -38,7 +40,9 @@ def _looks_like_retryable_tool_error(content: Any) -> bool:
     if not isinstance(content, str):
         return False
     head = content.strip().lower()[:500]
-    return any(marker in head for marker in _RETRYABLE_TOOL_ERROR_MARKERS)
+    if any(marker in head for marker in _RETRYABLE_TOOL_ERROR_MARKERS):
+        return True
+    return _RETRYABLE_HTTP_STATUS_RE.search(head) is not None
 
 
 def _tool_call_signature(tool_calls: list[ToolCallRequest]) -> str:
