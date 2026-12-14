@@ -46,7 +46,7 @@ find_python() {
     if command -v "$candidate" >/dev/null 2>&1; then
       if "$candidate" - <<'PY' >/dev/null 2>&1
 import sys
-raise SystemExit(0 if sys.version_info >= (3, 11) else 1)
+raise SystemExit(0 if sys.version_info >= (3, 11, 5) else 1)
 PY
       then
         printf '%s\n' "$candidate"
@@ -160,9 +160,9 @@ install_with_managed_venv() {
     "$python_bin" -m venv "$venv_dir" || return 1
   fi
 
-  "$venv_python" - <<'PY' >/dev/null 2>&1 || fail "The managed venv uses Python older than 3.11. Remove it or set NANOBOT_VENV to a new path."
+  "$venv_python" - <<'PY' >/dev/null 2>&1 || fail "The managed venv uses Python older than 3.11.5. Remove it or set NANOBOT_VENV to a new path."
 import sys
-raise SystemExit(0 if sys.version_info >= (3, 11) else 1)
+raise SystemExit(0 if sys.version_info >= (3, 11, 5) else 1)
 PY
 
   info "Installing or upgrading nanobot from $install_source in $venv_dir..."
@@ -202,12 +202,12 @@ python_bin="${PYTHON:-}"
 
 if [ -n "$python_bin" ]; then
   command -v "$python_bin" >/dev/null 2>&1 || fail "PYTHON=$python_bin was not found"
-  "$python_bin" - <<'PY' >/dev/null 2>&1 || fail "nanobot requires Python 3.11 or newer"
+  "$python_bin" - <<'PY' >/dev/null 2>&1 || fail "nanobot requires Python 3.11.5 or newer"
 import sys
-raise SystemExit(0 if sys.version_info >= (3, 11) else 1)
+raise SystemExit(0 if sys.version_info >= (3, 11, 5) else 1)
 PY
 else
-  python_bin="$(find_python)" || fail "Python 3.11 or newer was not found. Install Python first, then rerun this command."
+  python_bin="$(find_python)" || fail "Python 3.11.5 or newer was not found. Install Python first, then rerun this command."
 fi
 
 info "Using Python: $("$python_bin" --version 2>&1)"

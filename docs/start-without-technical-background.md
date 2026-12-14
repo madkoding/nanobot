@@ -5,7 +5,7 @@ This walkthrough is for people who have not used a terminal, API key, or JSON co
 ## What You Will Need
 
 - A Windows, macOS, or Linux computer.
-- Python 3.11 or newer.
+- Python 3.11.5 or newer.
 - An account or endpoint that can run an AI model.
 - The API key, login, endpoint, and model name required by that service. A local model such as Ollama may not require an API key.
 
@@ -25,7 +25,7 @@ An API key is password-like. Do not post it in an issue, screenshot, chat, or pu
 
 ## 1. Install Python
 
-Download Python from [python.org](https://www.python.org/downloads/) if you do not already have version 3.11 or newer. On Windows, enable **Add python.exe to PATH** if the installer shows that option.
+Download Python from [python.org](https://www.python.org/downloads/) if you do not already have version 3.11.5 or newer. On Windows, enable **Add python.exe to PATH** if the installer shows that option.
 
 Open a terminal:
 
@@ -41,7 +41,7 @@ Check Python:
 python --version
 ```
 
-The result should start with `Python 3.11` or a newer number. If the command is not found, close and reopen the terminal. You can also try `python3 --version` on macOS/Linux or `py --version` on Windows.
+The result should show `Python 3.11.5` or a newer number. If the command is not found, close and reopen the terminal. You can also try `python3 --version` on macOS/Linux or `py --version` on Windows.
 
 ## 2. Prepare Your Model Details
 
