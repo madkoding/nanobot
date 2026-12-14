@@ -59,5 +59,10 @@
     "typescript-eslint": "^8.59.4",
     "vite": "^8.4.2",
     "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "katex": "$katex",
+    "minimatch": "^11.0.8",
+    "postcss-selector-parser": "^6.1.5"
   }
 }
